@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shrutika Bhumika — Advocate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2333;
+    --ink-soft:#4a5164;
+    --paper:#e9e4d6;
+    --paper-deep:#ded7c4;
+    --line:#c3b99f;
+    --brass:#8a6a2c;
+    --brass-light:#a9863f;
+    --maroon:#6e2a34;
+    --white:#f7f4ec;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== Docket top bar ===== */
+  .docket-bar{
+    background:var(--ink);
+    color:var(--white);
+    font-family:'Courier Prime', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+  }
+  .docket-bar .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 32px;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .docket-bar span{opacity:0.75;}
+  .docket-bar strong{opacity:1; font-weight:700; color:var(--brass-light);}
+
+  /* ===== Nav ===== */
+  nav.main-nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(233,228,214,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.main-nav .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:64px;
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.01em;
+  }
+  .nav-mark small{
+    display:block;
+    font-family:'Courier Prime', monospace;
+    font-size:9px;
+    letter-spacing:0.18em;
+    color:var(--brass);
+    font-weight:400;
+    margin-top:1px;
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-family:'Source Serif 4', serif;
+  }
+  .nav-links a{
+    text-decoration:none;
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--maroon);
+    transition:width 0.3s ease;
+  }
+  .nav-links a:hover::after, .nav-links a:focus-visible::after{width:100%;}
+  .nav-links a:focus-visible{outline:2px solid var(--maroon); outline-offset:3px;}
+  .nav-toggle{display:none;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:var(--ink);
+    color:var(--white);
+    overflow:hidden;
+    border-bottom:6px solid var(--brass);
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.3fr 0.7fr;
+    gap:40px;
+    align-items:center;
+    padding-top:88px;
+    padding-bottom:88px;
+  }
+  .hero-eyebrow{
+    font-family:'Courier Prime', monospace;
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+    opacity:0;
+    animation:riseIn 0.8s ease forwards;
+  }
+  .hero-eyebrow .rule{width:36px; height:1px; background:var(--brass-light);}
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(42px, 6.4vw, 78px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    opacity:0;
+    animation:riseIn 0.9s ease 0.15s forwards;
+  }
+  .hero-tagline{
+    margin-top:20px;
+    font-size:18px;
+    color:#c9cbd6;
+    max-width:480px;
+    font-style:italic;
+    opacity:0;
+    animation:riseIn 0.9s ease 0.3s forwards;
+  }
+  .hero-cta{
+    margin-top:36px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:riseIn 0.9s ease 0.45s forwards;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    font-family:'Source Serif 4', serif;
+    font-size:14px;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    border:1px solid var(--brass-light);
+    transition:background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+  .btn-primary{
+    background:var(--brass-light);
+    color:var(--ink);
+    font-weight:600;
+  }
+  .btn-primary:hover{background:var(--white); transform:translateY(-2px);}
+  .btn-ghost{
+    color:var(--white);
+    border-color:#5a6178;
+  }
+  .btn-ghost:hover{border-color:var(--brass-light); color:var(--brass-light); transform:translateY(-2px);}
+
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* Seal */
+  .seal-wrap{
+    display:flex;
+    justify-content:center;
+    opacity:0;
+    animation:riseIn 1s ease 0.3s forwards, spinSlow 60s linear infinite;
+  }
+  @keyframes spinSlow{ from{ --r:0deg;} to{ --r:360deg;} }
+  .seal{width:min(230px, 60vw); height:auto;}
+  .seal-ring-text{
+    font-family:'Courier Prime', monospace;
+    font-size:9.4px;
+    letter-spacing:2.4px;
+    fill:#c9cbd6;
+  }
+
+  /* ===== Section shell ===== */
+  section{
+    padding:100px 0;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .clause-label{
+    font-family:'Courier Prime', monospace;
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:10px;
+  }
+  h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(30px,4vw,44px);
+    margin-bottom:44px;
+    max-width:620px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .monogram{
+    width:220px;
+    height:280px;
+    border:1px solid var(--ink);
+    background:var(--paper-deep);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .monogram::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px solid var(--brass);
+  }
+  .monogram span{
+    font-family:'Fraunces', serif;
+    font-size:64px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .monogram-cap{
+    position:absolute;
+    bottom:14px;
+    left:0; right:0;
+    text-align:center;
+    font-family:'Courier Prime', monospace;
+    font-size:9px;
+    letter-spacing:0.16em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .about-copy p{
+    font-size:17px;
+    margin-bottom:18px;
+    max-width:640px;
+    color:var(--ink-soft);
+  }
+  .about-copy p:first-of-type::first-letter{
+    font-family:'Fraunces', serif;
+    font-size:58px;
+    font-weight:600;
+    float:left;
+    line-height:0.8;
+    padding-right:10px;
+    padding-top:6px;
+    color:var(--maroon);
+  }
+  .creds{
+    margin-top:28px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:'Courier Prime', monospace;
+    font-size:12px;
+    letter-spacing:0.05em;
+  }
+  .creds div span{display:block; color:var(--ink-soft); text-transform:uppercase; font-size:10px; letter-spacing:0.14em; margin-bottom:4px;}
+  .creds div strong{font-size:14px; font-family:'Source Serif 4', serif;}
+
+  /* ===== Practice areas ===== */
+  .practice-list{list-style:none;}
+  .practice-item{
+    display:grid;
+    grid-template-columns:70px 1fr;
+    gap:24px;
+    padding:30px 0;
+    border-top:1px solid var(--line);
+  }
+  .practice-item:last-child{border-bottom:1px solid var(--line);}
+  .numeral{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    color:var(--brass);
+    padding-top:2px;
+  }
+  .practice-item h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:21px;
+    margin-bottom:8px;
+  }
+  .practice-item p{color:var(--ink-soft); max-width:640px; font-size:15.5px;}
+
+  /* ===== Approach ===== */
+  .approach-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:36px;
+  }
+  .approach-card{
+    border:1px solid var(--line);
+    padding:30px 26px;
+    background:var(--white);
+  }
+  .approach-card .clause-label{margin-bottom:16px;}
+  .approach-card h3{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .approach-card p{color:var(--ink-soft); font-size:15px;}
+
+  /* ===== Timeline ===== */
+  .timeline{
+    border-left:1px solid var(--line);
+    margin-left:8px;
+  }
+  .timeline-item{
+    position:relative;
+    padding:0 0 42px 34px;
+  }
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-6px;
+    top:4px;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--maroon);
+  }
+  .timeline-date{
+    font-family:'Courier Prime', monospace;
+    font-size:12px;
+    color:var(--brass);
+    letter-spacing:0.06em;
+    margin-bottom:6px;
+  }
+  .timeline-item h3{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .timeline-item p{color:var(--ink-soft); font-size:15px; max-width:600px;}
+
+  /* ===== Contact / signature block ===== */
+  .contact-section{
+    background:var(--ink);
+    color:var(--white);
+    border-bottom:none;
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+  }
+  .contact-section .clause-label{color:var(--brass-light);}
+  .contact-section h2.section-title{color:var(--white);}
+  .contact-section p.lead{color:#c9cbd6; font-size:16.5px; max-width:440px; margin-bottom:30px;}
+  .contact-detail{margin-bottom:22px;}
+  .contact-detail span{
+    display:block;
+    font-family:'Courier Prime', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    margin-bottom:4px;
+  }
+  .contact-detail a, .contact-detail div{
+    font-size:16px;
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color 0.2s ease;
+  }
+  .contact-detail a:hover{border-bottom-color:var(--brass-light);}
+
+  .signature-block{
+    border:1px solid #454c60;
+    padding:36px;
+    background:rgba(255,255,255,0.02);
+  }
+  .signature-block label{
+    display:block;
+    font-family:'Courier Prime', monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#8b91a4;
+    margin-bottom:8px;
+  }
+  .signature-block input, .signature-block textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid #454c60;
+    color:var(--white);
+    font-family:'Source Serif 4', serif;
+    font-size:15px;
+    padding:8px 0;
+    margin-bottom:22px;
+    outline:none;
+  }
+  .signature-block input:focus, .signature-block textarea:focus{border-bottom-color:var(--brass-light);}
+  .signature-block textarea{resize:vertical; min-height:80px;}
+  .signature-note{
+    font-family:'Courier Prime', monospace;
+    font-size:11px;
+    color:#8b91a4;
+    margin-top:4px;
+  }
+
+  footer{
+    background:var(--ink);
+    color:#8b91a4;
+    text-align:center;
+    padding:28px 0 40px;
+    font-family:'Courier Prime', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+  }
+  footer .seal-mini{margin:0 auto 16px; width:44px; opacity:0.7;}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr; padding-top:64px; padding-bottom:56px;}
+    .seal-wrap{order:-1; margin-bottom:8px;}
+    .about-grid{grid-template-columns:1fr;}
+    .monogram{width:150px; height:190px;}
+    .monogram span{font-size:44px;}
+    .approach-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed;
+      top:64px; left:0; right:0;
+      flex-direction:column;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      padding:18px 32px 26px;
+      gap:16px;
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{
+      display:block;
+      background:none;
+      border:1px solid var(--ink);
+      width:38px; height:34px;
+      cursor:pointer;
+      font-family:'Courier Prime', monospace;
+    }
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="docket-bar">
+  <div class="wrap">
+    <span>REF NO. <strong>SB/ADV/2026</strong></span>
+    <span>ENROLLED &mdash; BAR COUNCIL <strong>[STATE], INDIA</strong></span>
+  </div>
+</div>
+
+<nav class="main-nav">
+  <div class="wrap">
+    <div class="nav-mark">Shrutika Bhumika<small>ADVOCATE &amp; COUNSEL</small></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-eyebrow"><span class="rule"></span> Practising Advocate &amp; Legal Counsel</div>
+      <h1>Shrutika<br>Bhumika</h1>
+      <p class="hero-tagline">Considered counsel for clients who need clarity before they need a courtroom.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Schedule a Consultation</a>
+        <a href="#practice" class="btn btn-ghost">View Practice Areas</a>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <svg class="seal" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="110" r="104" fill="none" stroke="#a9863f" stroke-width="1.4"/>
+        <circle cx="110" cy="110" r="90" fill="none" stroke="#5a6178" stroke-width="1"/>
+        <path id="sealCircle" d="M 110,110 m -97,0 a 97,97 0 1,1 194,0 a 97,97 0 1,1 -194,0" fill="none"/>
+        <text class="seal-ring-text">
+          <textPath href="#sealCircle" startOffset="2%">ADVOCATE &#8226; ATTESTED &#8226; ADVOCATE &#8226; ATTESTED &#8226;</textPath>
+        </text>
+        <g stroke="#c9cbd6" stroke-width="1.6" fill="none" stroke-linecap="round">
+          <line x1="110" y1="60" x2="110" y2="150"/>
+          <line x1="76" y1="80" x2="144" y2="80"/>
+          <line x1="76" y1="80" x2="60" y2="112"/>
+          <line x1="76" y1="80" x2="92" y2="112"/>
+          <line x1="60" y1="112" x2="92" y2="112"/>
+          <line x1="144" y1="80" x2="128" y2="112"/>
+          <line x1="144" y1="80" x2="160" y2="112"/>
+          <line x1="128" y1="112" x2="160" y2="112"/>
+          <line x1="90" y1="150" x2="130" y2="150"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="clause-label reveal">Clause I &mdash; Statement</div>
+    <h2 class="section-title reveal">A practice built on preparation, not performance.</h2>
+    <div class="about-grid">
+      <div class="monogram reveal">
+        <span>SB</span>
+        <div class="monogram-cap">Portrait &mdash; on file</div>
+      </div>
+      <div class="about-copy reveal">
+        <p>Shrutika Bhumika is an advocate practising across civil, family, and commercial matters, known for translating dense legal position into plain, actionable advice. Her approach favours early clarity &mdash; understanding a client's actual objective before deciding whether litigation, negotiation, or documentation is the right instrument.</p>
+        <p>Every matter is treated as a written record: facts established first, strategy second, and communication throughout in language the client can act on without a legal dictionary.</p>
+        <div class="creds">
+          <div><span>Enrolled</span><strong>Bar Council of [State]</strong></div>
+          <div><span>Courts of Practice</span><strong>District &amp; High Court</strong></div>
+          <div><span>Languages</span><strong>English, Hindi, Konkani</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="wrap">
+    <div class="clause-label reveal">Clause II &mdash; Scope of Practice</div>
+    <h2 class="section-title reveal">Areas of practice.</h2>
+    <ul class="practice-list">
+      <li class="practice-item reveal">
+        <div class="numeral">I.</div>
+        <div>
+          <h3>Family &amp; Matrimonial Law</h3>
+          <p>Divorce, maintenance, custody, and settlement matters handled with a preference for mediated resolution wherever possible, and firm representation where it isn't.</p>
+        </div>
+      </li>
+      <li class="practice-item reveal">
+        <div class="numeral">II.</div>
+        <div>
+          <h3>Property &amp; Civil Disputes</h3>
+          <p>Title disputes, tenancy matters, partition suits, and civil recovery, with careful documentation review to prevent disputes before they escalate.</p>
+        </div>
+      </li>
+      <li class="practice-item reveal">
+        <div class="numeral">III.</div>
+        <div>
+          <h3>Corporate &amp; Contract Advisory</h3>
+          <p>Drafting and vetting of agreements, founder and vendor contracts, and compliance advisory for early-stage businesses and individual professionals.</p>
+        </div>
+      </li>
+      <li class="practice-item reveal">
+        <div class="numeral">IV.</div>
+        <div>
+          <h3>Criminal Defence</h3>
+          <p>Representation at the trial and appellate stage, bail applications, and pre-litigation advisory for individuals navigating criminal proceedings.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="clause-label reveal">Clause III &mdash; Working Principles</div>
+    <h2 class="section-title reveal">How matters are handled.</h2>
+    <div class="approach-grid">
+      <div class="approach-card reveal">
+        <div class="clause-label">01</div>
+        <h3>Plain-language briefing</h3>
+        <p>Clients receive a written summary of their position and options in ordinary language before any fees are discussed.</p>
+      </div>
+      <div class="approach-card reveal">
+        <div class="clause-label">02</div>
+        <h3>Resolution before litigation</h3>
+        <p>Negotiated settlement is explored first wherever the client's interest is better served outside the courtroom.</p>
+      </div>
+      <div class="approach-card reveal">
+        <div class="clause-label">03</div>
+        <h3>Direct communication</h3>
+        <p>One point of contact throughout a matter &mdash; no unreturned calls, no unexplained delays in status updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="clause-label reveal">Clause IV &mdash; Record of Practice</div>
+    <h2 class="section-title reveal">Experience.</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2024 &mdash; Present</div>
+        <h3>Independent Practice</h3>
+        <p>Advocate-in-charge for civil, family, and contract matters before the District and High Court; retained advisory counsel for small businesses.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2021 &mdash; 2024</div>
+        <h3>Associate Advocate, [Law Firm Name]</h3>
+        <p>Handled civil litigation and drafting for a general-practice chamber, with primary focus on property and matrimonial matters.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2020</div>
+        <h3>Enrolled, Bar Council of [State]</h3>
+        <p>Admitted to practice following completion of law degree and mandatory training period under senior counsel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="clause-label reveal">Clause V &mdash; Filing &amp; Contact</div>
+    <h2 class="section-title reveal">Consult on a matter.</h2>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="lead">For representation, advisory, or a preliminary consultation, reach out directly. Initial consultations are typically arranged within 3 working days.</p>
+        <div class="contact-detail">
+          <span>Chambers</span>
+          <div>[Office Address], Panaji, Goa</div>
+        </div>
+        <div class="contact-detail">
+          <span>Telephone</span>
+          <a href="tel:+910000000000">+91 XXXXX XXXXX</a>
+        </div>
+        <div class="contact-detail">
+          <span>Email</span>
+          <a href="mailto:contact@shrutikabhumika.in">contact@shrutikabhumika.in</a>
+        </div>
+        <div class="contact-detail">
+          <span>Consultation Hours</span>
+          <div>Mon &ndash; Sat, 10:00 &ndash; 18:00 IST</div>
+        </div>
+      </div>
+      <form class="signature-block reveal" onsubmit="event.preventDefault(); this.querySelector('.signature-note').textContent='Message noted. This is a static demo form — connect it to your email or backend to receive submissions.';">
+        <label for="fname">Full Name</label>
+        <input id="fname" type="text" required>
+        <label for="fmatter">Nature of Matter</label>
+        <input id="fmatter" type="text" placeholder="e.g. Property dispute, contract review">
+        <label for="fmsg">Brief Description</label>
+        <textarea id="fmsg" required></textarea>
+        <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+        <div class="signature-note">Enquiries are confidential and do not constitute engagement of counsel.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg class="seal-mini" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="30" r="27" fill="none" stroke="#a9863f" stroke-width="1.2"/>
+    <line x1="30" y1="16" x2="30" y2="42" stroke="#8b91a4" stroke-width="1.2"/>
+    <line x1="18" y1="24" x2="42" y2="24" stroke="#8b91a4" stroke-width="1.2"/>
+  </svg>
+  &copy; 2026 Shrutika Bhumika, Advocate. All rights reserved. &mdash; This website does not constitute legal advice.
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
